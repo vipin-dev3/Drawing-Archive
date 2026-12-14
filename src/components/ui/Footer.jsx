@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { CheckCircle, ArrowUp } from 'lucide-react';
 import TempleLogo from './TempleLogo';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Footer({ theme = 'atelier' }) {
   const [subscribed, setSubscribed] = useState(false);
   const [email, setEmail] = useState('');
@@ -115,7 +117,7 @@ export default function Footer({ theme = 'atelier' }) {
         {/* Bottom Credits & Back to Top */}
         <div className={`pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono-tech ${isLight ? 'text-zinc-500' : 'text-zinc-600'}`}>
           <div>
-            © {new Date().getFullYear()} AVATAR. Fine Art & High-Resolution Drawing Archive.
+            © {CURRENT_YEAR} AVATAR. Fine Art & High-Resolution Drawing Archive.
           </div>
           <button
             onClick={scrollToTop}

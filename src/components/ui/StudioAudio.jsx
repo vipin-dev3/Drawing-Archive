@@ -8,7 +8,7 @@ import { Volume2, VolumeX } from 'lucide-react';
  */
 export default function StudioAudio({ isLight = false }) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [volume, setVolume] = useState(0.25);
+  const volume = 0.25;
   const audioCtxRef = useRef(null);
   const gainNodeRef = useRef(null);
   const intervalRef = useRef(null);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -26,20 +26,21 @@ export default function CommissionSection({
     location: '',
     details: '',
   });
+  const [prevPrefilled, setPrevPrefilled] = useState(prefilledArtwork);
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [orderReference, setOrderReference] = useState('');
-
-  // Pre-fill if opened from an artwork modal
-  useEffect(() => {
+  if (prefilledArtwork !== prevPrefilled) {
+    setPrevPrefilled(prefilledArtwork);
     if (prefilledArtwork) {
       setFormData((prev) => ({
         ...prev,
         details: `I am inquiring regarding the artwork "${prefilledArtwork.title}" (${prefilledArtwork.year}, ${prefilledArtwork.dimensions}). Please provide information regarding exhibition prints or custom commissioned versions.`,
       }));
     }
-  }, [prefilledArtwork]);
+  }
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [orderReference, setOrderReference] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();

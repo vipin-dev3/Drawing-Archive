@@ -43,6 +43,7 @@ export default function ArtworkDetailModal({
   const [loupeActive, setLoupeActive] = useState(false);
   const [loupePos, setLoupePos] = useState({ x: 0, y: 0 });
   const [loupeRatio, setLoupeRatio] = useState({ x: 0.5, y: 0.5 });
+  const [loupeImageSize, setLoupeImageSize] = useState({ width: 500, height: 500 });
 
   const [copiedShare, setCopiedShare] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
@@ -84,6 +85,12 @@ export default function ArtworkDetailModal({
         x: Math.max(0, Math.min(1, x / rect.width)),
         y: Math.max(0, Math.min(1, y / rect.height)),
       });
+      if (imageRef.current) {
+        setLoupeImageSize({
+          width: imageRef.current.offsetWidth || 500,
+          height: imageRef.current.offsetHeight || 500,
+        });
+      }
       setSpotlight({ x, y, active: true });
     }
 
@@ -313,9 +320,9 @@ export default function ArtworkDetailModal({
                     alt="Magnified Detail"
                     className={`absolute max-w-none ${getFilterStyle()}`}
                     style={{
-                      width: `${(imageRef.current?.offsetWidth || 500) * 3}px`,
-                      left: `-${loupeRatio.x * ((imageRef.current?.offsetWidth || 500) * 3 - 192)}px`,
-                      top: `-${loupeRatio.y * ((imageRef.current?.offsetHeight || 500) * 3 - 192)}px`,
+                      width: `${loupeImageSize.width * 3}px`,
+                      left: `-${loupeRatio.x * (loupeImageSize.width * 3 - 192)}px`,
+                      top: `-${loupeRatio.y * (loupeImageSize.height * 3 - 192)}px`,
                     }}
                   />
                   {/* Loupe reticle crosshair */}
