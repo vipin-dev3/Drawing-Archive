@@ -10,7 +10,7 @@
     "url": "https://github.com/vipin-dev3/Drawing-Archive.git"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite",

@@ -23,16 +23,6 @@ npm run test:coverage  # Vitest unit & UI integration suite + coverage
 npm run build          # Vite production bundle
 ```
 
-### Optional Pre-commit Hooks
-
-If you use [`pre-commit`](https://pre-commit.com/):
-
-```bash
-pip install pre-commit
-pre-commit install
-pre-commit run --all-files
-```
-
 ### Regenerating Documentation Screenshots
 
 If your PR changes the UI layout or themes, regenerate the screenshots in `docs/screenshots/`:

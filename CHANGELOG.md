@@ -17,8 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Self-contained procedural studio soundscape powered by the Web Audio API.
 - Custom commission request form with tier, drawing scale (`Studio Study` through `Monumental`), and framing selection plus celebratory gold confetti confirmation.
 - Vitest + React Testing Library test suite (21 tests) with `v8` coverage reporting.
-- Cross-platform GitHub Actions CI (`ubuntu-latest`, `macos-latest`, `windows-latest` on Node 20 and 22), `npm audit` vulnerability scan, Dependabot updates, and tag-triggered GitHub Release workflow.
-- Reproducible UI screenshot generator (`docs/scripts/capture-screenshots.mjs`) and repository maintenance files (`LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`, `.editorconfig`, `.env.example`, `.pre-commit-config.yaml`, `Dockerfile`).
+- GitHub Actions CI (`ubuntu-latest` and `windows-latest` on Node 22 with `npm audit`) and tag-triggered GitHub Release workflow.
+- Reproducible UI screenshot generator (`docs/scripts/capture-screenshots.mjs`) and repository essentials (`LICENSE`, `CONTRIBUTING.md`, `.editorconfig`, `.env.example`).
 
 ### Changed
 - Streamlined gallery layout by pruning unused dependencies (`postcss`, `autoprefixer`, `sharp`) and dead `ARTIST_PROFILE` data.

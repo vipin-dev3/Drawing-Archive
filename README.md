@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/vipin-dev3/Drawing-Archive)](https://github.com/vipin-dev3/Drawing-Archive/releases)
 [![License: MIT](https://img.shields.io/github/license/vipin-dev3/Drawing-Archive)](./LICENSE)
 
-[Live Gallery (GitHub Pages)](https://vipin-dev3.github.io/Drawing-Archive/) · [Report Bug](.github/ISSUE_TEMPLATE/bug_report.md) · [Request Feature](.github/ISSUE_TEMPLATE/feature_request.md) · [Contributing](./CONTRIBUTING.md)
+[Live Gallery (GitHub Pages)](https://vipin-dev3.github.io/Drawing-Archive/) · [Contributing](./CONTRIBUTING.md) · [Changelog](./CHANGELOG.md)
 
 </div>
 
@@ -79,7 +79,7 @@ flowchart TD
 
 ### Quick Start (< 60 Seconds)
 
-**Prerequisites:** [Node.js](https://nodejs.org/) `>= 20.0.0` and `npm`.
+**Prerequisites:** [Node.js](https://nodejs.org/) `>= 22.0.0` and `npm`.
 
 ```bash
 git clone https://github.com/vipin-dev3/Drawing-Archive.git
@@ -104,15 +104,6 @@ npm run preview        # Previews dist/ locally on http://localhost:4173
 1. Add the optimized preview (`.webp`) to `public/artworks/optimized/` and the full-resolution master scan to `public/artworks/`.
 2. Append an artwork object to `RAW_ARTWORKS_DATA` in `src/data/artworksData.js`.
 3. Run `npm test` — `tests/artworksData.test.js` validates unique IDs/slugs, valid categories, and that every referenced image file exists on disk.
-
-### Run with Docker (Optional Self-Hosting)
-
-```bash
-docker build -t drawing-archive:latest .
-docker run --rm -p 8080:80 drawing-archive:latest
-```
-
-Open [http://localhost:8080](http://localhost:8080).
 
 ### Reference Tables
 
@@ -179,7 +170,7 @@ All dependencies are pinned to exact versions in `package.json` and locked via `
 | `@vitejs/plugin-react` | `6.1.1` | Fast Refresh and JSX compilation for React 19 |
 | `tailwindcss` / `@tailwindcss/vite` | `4.3.3` | Zero-runtime utility CSS v4 engine integrated directly with Vite |
 | `oxlint` | `1.86.0` | High-speed Rust linter enforcing React hooks/compiler and JS best practices |
-| `vitest` / `@vitest/coverage-v8` | `5.1.2` | Vite-native test runner and v8 code coverage reporting (`76.45%` statements / `79.38%` lines across 21 tests; CI uploads `coverage/` artifacts) |
+| `vitest` / `@vitest/coverage-v8` | `5.1.2` | Vite-native test runner and v8 code coverage reporting (`76.45%` statements / `79.38%` lines across 21 tests) |
 | `@testing-library/react` / `jest-dom` / `user-event` / `jsdom` | `16.3.3` / `8.0.0` / `14.6.15` / `31.3.0` | Behavior-driven DOM component and keyboard-interaction testing |
 | `playwright` | `1.66.0` | Headless Chromium driver for reproducible screenshot generation in `docs/scripts/` |
 
@@ -190,13 +181,10 @@ All dependencies are pinned to exact versions in `package.json` and locked via `
 ```text
 Drawing-Archive/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/         # Bug report & feature request templates
-│   ├── workflows/
-│   │   ├── ci.yml              # Cross-OS/Node matrix (lint, coverage, build) + npm audit
-│   │   ├── deploy.yml          # GitHub Pages automated deployment on main
-│   │   └── release.yml         # Tag-triggered (v*.*.*) GitHub Release + SHA256SUMS
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   └── dependabot.yml          # Weekly npm & GitHub Actions dependency updates
+│   └── workflows/
+│       ├── ci.yml              # Ubuntu & Windows CI (lint, test, audit, build) on Node 22
+│       ├── deploy.yml          # GitHub Pages automated deployment on main
+│       └── release.yml         # Tag-triggered (v*.*.*) GitHub Release + SHA256SUMS
 ├── docs/
 │   ├── screenshots/            # Regenerable UI screenshots referenced in README
 │   └── scripts/
@@ -226,21 +214,17 @@ Drawing-Archive/
 │   ├── index.css               # Tailwind v4 setup, theme scopes & spotlight shaders
 │   └── main.jsx                # React root entry point
 ├── tests/                      # Vitest + RTL unit & integration suite (8 files, 21 tests)
-├── .dockerignore
 ├── .editorconfig
 ├── .env.example
 ├── .gitignore
 ├── .oxlintrc.json
-├── .pre-commit-config.yaml
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
-├── Dockerfile
 ├── index.html
 ├── LICENSE
 ├── package.json
 ├── package-lock.json
 ├── README.md
-├── SECURITY.md
 ├── vercel.json
 ├── vite.config.js
 └── vitest.config.js
@@ -252,7 +236,7 @@ Drawing-Archive/
 
 - [x] 5 ambient exhibition themes including **Gallery Daylight** light mode
 - [x] High-resolution blob downloads & `3.0x` optical texture loupe
-- [x] Vitest + React Testing Library test suite, cross-platform CI matrix & tag releases
+- [x] Vitest + React Testing Library test suite, GitHub Actions CI & tag releases
 - [ ] Optional serverless form backend integration (e.g., Formspree / Resend) for live commission email dispatch
 - [ ] Keyboard arrow navigation (`←` / `→`) inside the Studio Inspector modal to step between artworks
 
@@ -261,5 +245,4 @@ Drawing-Archive/
 ## 8. Contributing & License
 
 - Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
-- Security disclosures are covered in [SECURITY.md](./SECURITY.md).
 - Released under the [MIT License](./LICENSE) © 2026 Vipin B B.
