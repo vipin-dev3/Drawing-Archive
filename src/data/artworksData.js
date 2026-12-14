@@ -19,7 +19,7 @@ const getBaseUrl = () => {
   if (typeof window !== 'undefined' && window.location.pathname.startsWith('/Drawing-Archive')) {
     return '/Drawing-Archive';
   }
-  const base = import.meta.env.BASE_URL || '/';
+  const base = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
   return base === '/' ? '' : base.replace(/\/$/, '');
 };
 
@@ -611,59 +611,6 @@ export const ARTWORKS_DATA = RAW_ARTWORKS_DATA.map(art => ({
   image: resolveAsset(art.image),
   highResImage: resolveAsset(art.highResImage)
 }));
-
-export const ARTIST_PROFILE = {
-  name: 'AVATAR',
-  romanizedName: 'AVATAR',
-  atelier: 'AVATAR Atelier & Drawing Archive',
-  title: 'Fine Artist, Illustrator, Wildlife & Character Draftsman',
-  bio: 'A multidisciplinary visual artist and draftsman specializing in high-contrast graphite realism, expressive charcoal animal portraiture, dynamic anime ink studies (Demon Slayer, Naruto Itachi Uchiha), mythic dragon grimoires, and devotional color portraiture. Bridging classical academic draftsmanship with contemporary visual storytelling, every piece explores the tactile resonance between carbon, ink, and cotton rag.',
-  statement: 'Drawing is an act of patient excavation and focused presence. Whether capturing the primeval gaze of an eagle, the divine grace of Radha, or the dynamic fury of a dragon, holding a pencil or ink brush is an unapologetic reclamation of stillness. In every stroke of graphite and dusting of charcoal lies the physical residue of human focus—the pressure of fingers, the friction of paper grain, and the rhythm of breath.',
-  exhibitions: [
-    { year: '2025', title: 'Mythic Forms & Realism', venue: 'Fine Art Pavilion & Online Atelier', type: 'Curated Exhibition' },
-    { year: '2024', title: 'Chiaroscuro: Beasts & Heroes', venue: 'Contemporary Drawing Gallery', type: 'Solo Collection' },
-    { year: '2023', title: 'The Dragon Grimoire & Wildlife Studies', venue: 'International Draftsmanship Salon', type: 'Featured Artist' },
-    { year: '2022', title: 'Ink & Blade: Samurai Chronicles', venue: 'Graphic Arts Archive', type: 'Curated Salon' }
-  ],
-  tools: [
-    {
-      name: 'Staedtler Mars Lumograph (2H - 9B)',
-      category: 'Graphite Pencil',
-      description: 'German high-density graphite lead providing deep velvet blacks with minimal metallic shine.',
-      tag: 'Realism & Fur'
-    },
-    {
-      name: 'Nitram Willow Charcoal & Carbon',
-      category: 'Charcoal',
-      description: 'Rich, natural carbon sticks yielding dramatic atmospheric shadow depths and soft sfumato blending.',
-      tag: 'Deep Blacks'
-    },
-    {
-      name: 'Japanese Sumie & Calligraphy Ink',
-      category: 'Fine Ink',
-      description: 'Permanent carbon black ink delivering decisive line weight variation for anime, samurai, and scroll drawings.',
-      tag: 'Dynamic Lines'
-    },
-    {
-      name: 'Arches & Stonehenge 100% Cotton Rag',
-      category: 'Substrates',
-      description: 'Heavyweight archival paper providing resilient tooth and lifelong lightfast preservation.',
-      tag: 'Archival Base'
-    },
-    {
-      name: 'Blenders, Chamois Leather & Kneaded Erasers',
-      category: 'Subtractive Tools',
-      description: 'Essential draftsmanship tools used to sculpt specular highlights, whiskers, and smooth skin tones.',
-      tag: 'Light Carving'
-    }
-  ],
-  stats: [
-    { label: 'Original Artworks', value: '26' },
-    { label: 'Series Collections', value: '5' },
-    { label: 'Mediums Mastered', value: '8' },
-    { label: 'Average Atelier Hours', value: '34h' }
-  ]
-};
 
 export const COMMISSION_TIERS = [
   {

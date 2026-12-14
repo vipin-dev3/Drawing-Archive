@@ -7,12 +7,18 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & Build Outputs
 node_modules
 dist
 dist-ssr
-*.local
+coverage
 
-# Editor directories and files
+# Environment Files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Editor & OS Files
 .vscode/*
 !.vscode/extensions.json
 .idea
