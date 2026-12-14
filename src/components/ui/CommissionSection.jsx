@@ -9,6 +9,11 @@ import {
 } from 'lucide-react';
 import { COMMISSION_TIERS } from '../../data/artworksData';
 
+const getInquiryText = (artwork) =>
+  artwork
+    ? `I am inquiring regarding the artwork "${artwork.title}" (${artwork.year}, ${artwork.dimensions}). Please provide information regarding exhibition prints or custom commissioned versions.`
+    : '';
+
 export default function CommissionSection({
   prefilledArtwork = null,
   onClearPrefilledArtwork,
@@ -19,13 +24,13 @@ export default function CommissionSection({
   const [selectedSize, setSelectedSize] = useState('medium');
   const [framedOption, setFramedOption] = useState(true);
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     name: '',
     email: '',
     phone: '',
     location: '',
-    details: '',
-  });
+    details: getInquiryText(prefilledArtwork),
+  }));
   const [prevPrefilled, setPrevPrefilled] = useState(prefilledArtwork);
 
   if (prefilledArtwork !== prevPrefilled) {
@@ -33,7 +38,7 @@ export default function CommissionSection({
     if (prefilledArtwork) {
       setFormData((prev) => ({
         ...prev,
-        details: `I am inquiring regarding the artwork "${prefilledArtwork.title}" (${prefilledArtwork.year}, ${prefilledArtwork.dimensions}). Please provide information regarding exhibition prints or custom commissioned versions.`,
+        details: getInquiryText(prefilledArtwork),
       }));
     }
   }
