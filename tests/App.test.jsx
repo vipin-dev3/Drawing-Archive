@@ -76,7 +76,9 @@ describe('App gallery integration', () => {
 
     // Pressing 'd' again returns to Atelier Gold
     await user.keyboard('d');
-    expect(screen.queryByText(/DARKROOM SAFELIGHT ACTIVE/i)).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText(/DARKROOM SAFELIGHT ACTIVE/i)).not.toBeInTheDocument();
+    });
     expect(screen.getByRole('heading', { name: 'The Drawing Archive' })).toBeInTheDocument();
 
     // Pressing 't' cycles from atelier -> light

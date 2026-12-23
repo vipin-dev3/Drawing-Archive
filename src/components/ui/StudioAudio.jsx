@@ -126,14 +126,14 @@ export default function StudioAudio({ isLight = false }) {
     <div className="flex items-center gap-2">
       <button
         onClick={toggleSound}
-        className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 border cursor-pointer ${
+        className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ease-apple active:scale-[0.97] border backdrop-blur-xl cursor-pointer ${
           isPlaying
             ? isLight
-              ? 'bg-amber-100 border-amber-400 text-amber-900 shadow-xs'
-              : 'bg-amber-500/15 border-amber-500/40 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.2)]'
+              ? 'bg-amber-100/90 border-amber-400 text-amber-900 shadow-xs'
+              : 'bg-amber-500/15 border-amber-500/40 text-amber-300 shadow-[0_0_14px_rgba(245,158,11,0.2)]'
             : isLight
-            ? 'bg-white border-zinc-200 text-zinc-700 hover:text-black hover:border-zinc-300 shadow-xs'
-            : 'bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+            ? 'bg-white/85 border-black/10 text-zinc-700 hover:bg-white hover:text-black hover:border-black/20 shadow-[0_2px_10px_rgba(0,0,0,0.04)]'
+            : 'bg-zinc-900/75 border-white/10 text-zinc-300 hover:text-white hover:bg-zinc-800/80 hover:border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
         }`}
         title={isPlaying ? 'Mute Studio Ambience' : 'Play Atelier Audio Ambience'}
       >

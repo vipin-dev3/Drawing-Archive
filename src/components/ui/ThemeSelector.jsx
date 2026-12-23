@@ -42,22 +42,22 @@ export default function ThemeSelector({ currentTheme, onSelectTheme }) {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-haspopup="true"
         aria-expanded={isOpen}
-        className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
+        className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ease-apple active:scale-[0.97] cursor-pointer border backdrop-blur-xl ${
           currentTheme === 'darkroom'
-            ? 'bg-red-950/70 border-red-500/50 text-red-200 shadow-[0_0_15px_rgba(239,68,68,0.25)]'
+            ? 'bg-red-950/70 border-red-500/45 text-red-200 shadow-[0_0_16px_rgba(239,68,68,0.22)] hover:border-red-400/70'
             : currentTheme === 'midnight'
-            ? 'bg-sky-950/70 border-sky-500/50 text-sky-200 shadow-[0_0_15px_rgba(56,189,248,0.25)]'
+            ? 'bg-sky-950/70 border-sky-500/45 text-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.22)] hover:border-sky-400/70'
             : currentTheme === 'sepia'
-            ? 'bg-amber-950/70 border-amber-600/50 text-amber-200 shadow-[0_0_15px_rgba(217,119,6,0.25)]'
+            ? 'bg-amber-950/70 border-amber-600/45 text-amber-200 shadow-[0_0_16px_rgba(217,119,6,0.22)] hover:border-amber-500/70'
             : isLight
-            ? 'bg-white/95 border-amber-600/30 text-zinc-800 hover:border-amber-500 shadow-[0_2px_12px_rgba(0,0,0,0.06)]'
-            : 'bg-zinc-900/90 border-amber-500/30 text-amber-200 hover:border-amber-400/50 shadow-[0_0_15px_rgba(212,175,55,0.15)]'
+            ? 'bg-white/85 border-black/10 text-zinc-800 hover:bg-white hover:border-amber-500/60 shadow-[0_2px_12px_rgba(0,0,0,0.05)]'
+            : 'bg-zinc-900/80 border-white/12 text-amber-200 hover:bg-zinc-800/85 hover:border-amber-400/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_16px_rgba(0,0,0,0.3)]'
         }`}
         title="Change Exhibition Gallery Theme (Shortcut: [T])"
       >
         {/* Color Dot Swatch */}
         <span
-          className="w-2.5 h-2.5 rounded-full shadow-sm ring-1 ring-black/20"
+          className="w-2.5 h-2.5 rounded-full shadow-xs ring-1 ring-black/20"
           style={{ backgroundColor: activeTheme.primaryColor }}
         />
         <Palette className="w-3.5 h-3.5 opacity-80" />
@@ -65,48 +65,48 @@ export default function ThemeSelector({ currentTheme, onSelectTheme }) {
           {activeTheme.name}
         </span>
         <ChevronDown
-          className={`w-3 h-3 opacity-60 transition-transform duration-200 ${
+          className={`w-3 h-3 opacity-60 transition-transform duration-300 ease-apple ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
       </button>
 
-      {/* Floating Dropdown */}
+      {/* Floating Apple Liquid-Glass Popover */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.96 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className={`absolute right-0 mt-2 w-72 rounded-2xl backdrop-blur-xl border shadow-2xl p-2 z-50 overflow-hidden ${
+            transition={{ type: 'spring', stiffness: 440, damping: 32 }}
+            className={`absolute right-0 mt-2.5 w-76 rounded-2xl backdrop-blur-2xl backdrop-saturate-180 border p-2 z-50 overflow-hidden ${
               isLight
-                ? 'bg-white/95 border-zinc-200 shadow-[0_20px_50px_rgba(0,0,0,0.12)]'
-                : 'bg-[#0b0b0f]/95 border-white/10 shadow-2xl'
+                ? 'bg-white/88 border-black/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_24px_60px_rgba(0,0,0,0.14)]'
+                : 'bg-[#111116]/88 border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_24px_60px_rgba(0,0,0,0.75)]'
             }`}
           >
             <div
               className={`px-3 py-2 border-b flex items-center justify-between ${
-                isLight ? 'border-zinc-200/80' : 'border-white/5'
+                isLight ? 'border-black/6' : 'border-white/8'
               }`}
             >
               <span
                 className={`text-[10px] uppercase tracking-widest font-mono-tech font-semibold ${
-                  isLight ? 'text-zinc-600' : 'text-zinc-400'
+                  isLight ? 'text-zinc-500' : 'text-zinc-400'
                 }`}
               >
                 Exhibition Ambience
               </span>
               <span
-                className={`text-[9px] font-mono-tech ${
-                  isLight ? 'text-zinc-400' : 'text-zinc-500'
+                className={`text-[9px] font-mono-tech px-1.5 py-0.5 rounded-md ${
+                  isLight ? 'bg-black/5 text-zinc-500' : 'bg-white/5 text-zinc-400'
                 }`}
               >
                 [T] to cycle
               </span>
             </div>
 
-            <div className="space-y-1 pt-1">
+            <div className="space-y-1 pt-1.5">
               {THEMES.map((theme) => {
                 const isSelected = theme.id === currentTheme;
                 return (
@@ -116,14 +116,14 @@ export default function ThemeSelector({ currentTheme, onSelectTheme }) {
                       onSelectTheme(theme.id);
                       setIsOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-all cursor-pointer ${
+                    className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                       isSelected
                         ? isLight
-                          ? 'bg-amber-50/90 border border-amber-300 shadow-xs'
-                          : 'bg-white/10 border border-white/15 shadow-sm'
+                          ? 'bg-amber-50/95 border border-amber-400/50 shadow-xs'
+                          : 'bg-white/12 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
                         : isLight
-                        ? 'hover:bg-zinc-100/80 border border-transparent'
-                        : 'hover:bg-white/5 border border-transparent'
+                        ? 'hover:bg-black/4 border border-transparent'
+                        : 'hover:bg-white/6 border border-transparent'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -132,7 +132,7 @@ export default function ThemeSelector({ currentTheme, onSelectTheme }) {
                         {theme.swatches.map((col, idx) => (
                           <span
                             key={idx}
-                            className="w-3.5 h-3.5 rounded-full ring-1 ring-black/20 shadow-sm"
+                            className="w-3.5 h-3.5 rounded-full ring-1 ring-black/20 shadow-xs"
                             style={{ backgroundColor: col }}
                           />
                         ))}
@@ -155,10 +155,10 @@ export default function ThemeSelector({ currentTheme, onSelectTheme }) {
                           </span>
                           {theme.badge && (
                             <span
-                              className={`text-[9px] font-mono-tech px-1.5 py-0.2 rounded border ${
+                              className={`text-[9px] font-mono-tech px-1.5 py-0.5 rounded-md border ${
                                 isLight
                                   ? 'bg-zinc-100 text-zinc-600 border-zinc-200'
-                                  : 'bg-white/5 text-zinc-400 border-white/10'
+                                  : 'bg-white/6 text-zinc-400 border-white/10'
                               }`}
                             >
                               {theme.badge}

@@ -6,35 +6,46 @@
     --bg-surface: #0f0f13;
     --border-subtle: rgba(255, 255, 255, 0.08);
     --gold-primary: #c5a059;
+    --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     background-color: #070709;
     color: #e4e4e7;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', sans-serif;
     overflow-x: hidden;
     margin: 0;
     padding: 0;
-    transition: background-color 0.4s ease;
+    transition: background-color 0.55s var(--ease-apple), color 0.4s var(--ease-apple);
   }
 
-  /* Custom smooth scrollbar */
+  /* Refined slim scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #09090c;
+    background: transparent;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #27272a;
+    background: rgba(161, 161, 170, 0.25);
     border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+    background: rgba(161, 161, 170, 0.45);
+    border: 2px solid transparent;
+    background-clip: content-box;
   }
 }
 
@@ -50,25 +61,49 @@
   font-family: 'Space Grotesk', monospace;
 }
 
-/* Glassmorphism helpers */
+/* Apple-grade Liquid Glass surfaces (saturated frosted translucency + top specular rim) */
+.apple-glass-dark {
+  background: rgba(16, 16, 20, 0.72);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 36px rgba(0, 0, 0, 0.42);
+}
+
+.apple-glass-light {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
 .glass-panel {
   background: rgba(14, 14, 18, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-panel-subtle {
-  background: rgba(20, 20, 26, 0.5);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(20, 20, 26, 0.52);
+  backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .glass-pill {
-  background: rgba(24, 24, 30, 0.8);
-  backdrop-filter: blur(8px);
+  background: rgba(24, 24, 30, 0.78);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth Apple ease utility */
+.ease-apple {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Studio ambient glow */
@@ -95,7 +130,7 @@
 }
 
 /* ==========================================================================
-   Exhibition Ambient Themes: Atelier, Darkroom, Midnight, Sepia
+   Exhibition Ambient Themes: Atelier, Light, Darkroom, Midnight, Sepia
    ========================================================================== */
 
 /* 1. Atelier Noir & Gold (Default) */
@@ -115,7 +150,7 @@
 .darkroom-active .artwork-image-el,
 .theme-darkroom .artwork-image-el {
   filter: grayscale(100%) contrast(155%) brightness(92%) !important;
-  transition: filter 0.4s ease;
+  transition: filter 0.5s var(--ease-apple), transform 0.6s var(--ease-apple);
 }
 
 .darkroom-active .darkroom-accent-glow,
@@ -133,7 +168,7 @@
 
 .theme-midnight .artwork-image-el {
   filter: contrast(104%) saturate(102%);
-  transition: filter 0.4s ease;
+  transition: filter 0.5s var(--ease-apple), transform 0.6s var(--ease-apple);
 }
 
 /* 4. Warm Parchment / Sepia Theme */
@@ -145,27 +180,29 @@
 
 .theme-sepia .artwork-image-el {
   filter: sepia(18%) contrast(108%) brightness(98%);
-  transition: filter 0.4s ease;
+  transition: filter 0.5s var(--ease-apple), transform 0.6s var(--ease-apple);
 }
 
 /* 5. Gallery Daylight Theme (Light Mode) */
 .theme-light {
-  --bg-dark: #f8f8fa;
+  --bg-dark: #f5f5f7;
   --bg-surface: #ffffff;
   --border-subtle: rgba(0, 0, 0, 0.08);
   --theme-accent: #c5a059;
-  background-color: #f8f8fa !important;
-  color: #18181b !important;
+  background-color: #f5f5f7 !important;
+  color: #1d1d1f !important;
 }
 
 .theme-light header {
-  background-color: rgba(248, 248, 250, 0.92) !important;
-  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+  background-color: rgba(245, 245, 247, 0.78) !important;
+  backdrop-filter: saturate(180%) blur(22px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.07) !important;
 }
 
 .theme-light footer {
-  background-color: #f0f0f4 !important;
-  border-top-color: rgba(0, 0, 0, 0.08) !important;
+  background-color: #ececef !important;
+  border-top-color: rgba(0, 0, 0, 0.07) !important;
   color: #52525b !important;
 }
 
@@ -174,18 +211,22 @@
 .theme-light h2,
 .theme-light h3,
 .theme-light h4 {
-  color: #09090b !important;
+  color: #1d1d1f !important;
 }
 
 .theme-light .category-filter-bar {
-  background-color: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: saturate(180%) blur(22px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+  border-color: rgba(0, 0, 0, 0.07) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 28px rgba(0, 0, 0, 0.05) !important;
 }
 
 .theme-light .artwork-image-el {
   filter: contrast(102%) brightness(100%);
-  transition: filter 0.4s ease;
+  transition: filter 0.5s var(--ease-apple), transform 0.6s var(--ease-apple);
 }
 
 /* ==========================================================================
@@ -210,7 +251,7 @@
     rgba(14, 14, 18, 0) 70%
   );
   opacity: var(--spot-opacity, 0);
-  transition: opacity 0.25s ease;
+  transition: opacity 0.35s var(--ease-apple);
   mix-blend-mode: screen;
 }
 

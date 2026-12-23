@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   X,
   ZoomIn,
@@ -148,118 +148,148 @@ export default function ArtworkDetailModal({
   if (!artwork) return null;
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/90 backdrop-blur-2xl overflow-y-auto">
-        {/* Backdrop dismiss */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0"
-        />
+    <div
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 backdrop-blur-2xl backdrop-saturate-180 overflow-y-auto ${
+        isLight ? 'bg-zinc-950/45' : 'bg-black/82'
+      }`}
+    >
+      {/* Backdrop dismiss */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        onClick={onClose}
+        className="fixed inset-0"
+      />
 
-        {/* Modal Window */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className={`relative z-10 w-full max-w-6xl max-h-[92vh] rounded-2xl sm:rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col lg:flex-row border transition-colors ${
+      {/* Modal Window */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 16 }}
+        transition={{ type: 'spring', damping: 32, stiffness: 360, mass: 0.85 }}
+        className={`relative z-10 w-full max-w-6xl max-h-[92vh] rounded-[24px] sm:rounded-[28px] overflow-hidden flex flex-col lg:flex-row border transition-colors ${
+          isLight
+            ? 'bg-white/98 border-black/10 text-[#1d1d1f] shadow-[0_32px_90px_rgba(0,0,0,0.28)]'
+            : 'bg-[#0e0f14]/96 border-white/12 text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_32px_90px_rgba(0,0,0,0.85)]'
+        }`}
+      >
+        {/* Top Close Button */}
+        <button
+          onClick={onClose}
+          className={`absolute top-4 right-4 z-30 p-2.5 rounded-full backdrop-blur-xl backdrop-saturate-180 transition-all duration-200 active:scale-90 cursor-pointer shadow-lg border ${
             isLight
-              ? 'bg-white border-zinc-200 text-zinc-900 shadow-2xl'
-              : 'bg-[#0c0d12] border-white/10 text-zinc-100'
+              ? 'bg-white/90 hover:bg-zinc-100 text-zinc-700 hover:text-black border-black/10'
+              : 'bg-zinc-900/80 hover:bg-zinc-800 text-zinc-300 hover:text-white border-white/12'
+          }`}
+          title="Close [Esc]"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        {/* LEFT: High-Res Inspection Viewport */}
+        <div
+          className={`relative flex-1 min-h-[380px] sm:min-h-[500px] lg:min-h-[640px] flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r select-none transition-colors ${
+            isLight ? 'bg-[#f5f5f7] border-black/8' : 'bg-[#070709] border-white/10'
           }`}
         >
-          {/* Top Close Button */}
-          <button
-            onClick={onClose}
-            className={`absolute top-4 right-4 z-30 p-2.5 rounded-full backdrop-blur-md transition-all cursor-pointer shadow-lg border ${
-              isLight
-                ? 'bg-white/90 hover:bg-zinc-100 text-zinc-700 hover:text-black border-zinc-200'
-                : 'bg-zinc-900/80 hover:bg-zinc-800 text-zinc-300 hover:text-white border-white/10'
-            }`}
-            title="Close [Esc]"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          {/* LEFT: High-Res Inspection Viewport */}
+          {/* Viewport Control Bar */}
           <div
-            className={`relative flex-1 min-h-[380px] sm:min-h-[500px] lg:min-h-[640px] flex items-center justify-center overflow-hidden border-b lg:border-b-0 lg:border-r select-none transition-colors ${
-              isLight ? 'bg-[#f4f4f7] border-zinc-200' : 'bg-[#070709] border-white/10'
+            className={`absolute top-4 left-4 z-20 flex items-center gap-1 p-1.5 rounded-full backdrop-blur-2xl backdrop-saturate-180 shadow-xl border ${
+              isLight
+                ? 'bg-white/88 border-black/10 text-zinc-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.08)]'
+                : 'bg-zinc-950/78 border-white/12 text-zinc-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_28px_rgba(0,0,0,0.5)]'
             }`}
           >
-            {/* Viewport Control Bar */}
-            <div
-              className={`absolute top-4 left-4 z-20 flex items-center gap-1.5 p-1.5 rounded-full backdrop-blur-md shadow-xl border ${
+            {/* Zoom In */}
+            <button
+              onClick={() => setZoomLevel((z) => Math.min(3.5, z + 0.4))}
+              className={`p-2 rounded-full transition-all active:scale-90 cursor-pointer ${
                 isLight
-                  ? 'bg-white/95 border-zinc-200 text-zinc-700'
-                  : 'bg-zinc-950/80 border-white/10 text-zinc-300'
+                  ? 'hover:bg-black/6 text-zinc-700 hover:text-black'
+                  : 'hover:bg-white/10 text-zinc-300 hover:text-white'
               }`}
+              title="Zoom In [+]"
             >
-              {/* Zoom In */}
-              <button
-                onClick={() => setZoomLevel((z) => Math.min(3.5, z + 0.4))}
-                className="p-2 rounded-full hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                title="Zoom In [+]"
-              >
-                <ZoomIn className="w-4 h-4" />
-              </button>
+              <ZoomIn className="w-4 h-4" />
+            </button>
 
-              {/* Zoom Out */}
-              <button
-                onClick={() => setZoomLevel((z) => Math.max(1, z - 0.4))}
-                className="p-2 rounded-full hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                title="Zoom Out [-]"
-              >
-                <ZoomOut className="w-4 h-4" />
-              </button>
+            {/* Zoom Out */}
+            <button
+              onClick={() => setZoomLevel((z) => Math.max(1, z - 0.4))}
+              className={`p-2 rounded-full transition-all active:scale-90 cursor-pointer ${
+                isLight
+                  ? 'hover:bg-black/6 text-zinc-700 hover:text-black'
+                  : 'hover:bg-white/10 text-zinc-300 hover:text-white'
+              }`}
+              title="Zoom Out [-]"
+            >
+              <ZoomOut className="w-4 h-4" />
+            </button>
 
-              {/* Reset Zoom */}
-              <button
-                onClick={resetZoom}
-                className="p-2 rounded-full hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-                title="Reset Zoom [0]"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
+            {/* Reset Zoom */}
+            <button
+              onClick={resetZoom}
+              className={`p-2 rounded-full transition-all active:scale-90 cursor-pointer ${
+                isLight
+                  ? 'hover:bg-black/6 text-zinc-700 hover:text-black'
+                  : 'hover:bg-white/10 text-zinc-300 hover:text-white'
+              }`}
+              title="Reset Zoom [0]"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
 
-              <div className="w-[1px] h-4 bg-zinc-800 mx-1" />
+            <div className={`w-[1px] h-4 mx-1 ${isLight ? 'bg-black/10' : 'bg-white/12'}`} />
 
-              {/* Magnifier Loupe Mode Toggle */}
-              <button
-                onClick={() => setLoupeActive(!loupeActive)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  loupeActive
-                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                    : 'hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200'
-                }`}
-                title="Toggle 3.0x Texture Magnifier Loupe"
-              >
-                <Eye className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">3x Loupe</span>
-              </button>
+            {/* Magnifier Loupe Mode Toggle */}
+            <button
+              onClick={() => setLoupeActive(!loupeActive)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all active:scale-95 cursor-pointer ${
+                loupeActive
+                  ? isLight
+                    ? 'bg-amber-100 text-amber-950 border border-amber-400/60'
+                    : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                  : isLight
+                  ? 'hover:bg-black/6 text-zinc-600 hover:text-black'
+                  : 'hover:bg-white/10 text-zinc-300 hover:text-white'
+              }`}
+              title="Toggle 3.0x Texture Magnifier Loupe"
+            >
+              <Eye className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">3x Loupe</span>
+            </button>
 
-              {/* Filter Contrast Switcher */}
-              <button
-                onClick={() => {
-                  const modes = ['standard', 'contrast', 'warm', 'mono'];
-                  const nextIndex = (modes.indexOf(filterMode) + 1) % modes.length;
-                  setFilterMode(modes[nextIndex]);
-                }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-zinc-800 text-xs font-medium text-zinc-300 transition-colors cursor-pointer"
-                title="Toggle Tone Mode (Original, Contrast, Warm, Mono)"
-              >
-                <Sliders className="w-3.5 h-3.5 text-amber-400" />
-                <span className="hidden sm:inline capitalize">{filterMode}</span>
-              </button>
-            </div>
+            {/* Filter Contrast Switcher */}
+            <button
+              onClick={() => {
+                const modes = ['standard', 'contrast', 'warm', 'mono'];
+                const nextIndex = (modes.indexOf(filterMode) + 1) % modes.length;
+                setFilterMode(modes[nextIndex]);
+              }}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all active:scale-95 cursor-pointer ${
+                isLight
+                  ? 'hover:bg-black/6 text-zinc-700 hover:text-black'
+                  : 'hover:bg-white/10 text-zinc-300 hover:text-white'
+              }`}
+              title="Toggle Tone Mode (Original, Contrast, Warm, Mono)"
+            >
+              <Sliders className={`w-3.5 h-3.5 ${isLight ? 'text-amber-700' : 'text-amber-400'}`} />
+              <span className="hidden sm:inline capitalize">{filterMode}</span>
+            </button>
+          </div>
 
-            {/* Current Zoom Percent indicator */}
-            <div className="absolute bottom-4 left-4 z-20 px-3 py-1 rounded-full bg-zinc-950/70 border border-white/5 text-[11px] font-mono-tech text-zinc-400 backdrop-blur-md">
-              {Math.round(zoomLevel * 100)}% ZOOM • DRAG TO PAN
-            </div>
+          {/* Current Zoom Percent indicator */}
+          <div
+            className={`absolute bottom-4 left-4 z-20 px-3 py-1 rounded-full border text-[11px] font-mono-tech backdrop-blur-xl backdrop-saturate-180 ${
+              isLight
+                ? 'bg-white/85 border-black/8 text-zinc-600 shadow-xs'
+                : 'bg-zinc-950/75 border-white/10 text-zinc-300'
+            }`}
+          >
+            {Math.round(zoomLevel * 100)}% ZOOM • DRAG TO PAN
+          </div>
 
             {/* The Main High-Res Image Canvas */}
             <div
@@ -339,15 +369,15 @@ export default function ArtworkDetailModal({
 
           {/* RIGHT: Curatorial Metadata & Download Panel */}
           <div
-            className={`w-full lg:w-[420px] p-6 sm:p-8 flex flex-col justify-between overflow-y-auto max-h-[85vh] transition-colors ${
-              isLight ? 'bg-white text-zinc-900' : 'bg-[#0c0d12] text-zinc-100'
+            className={`w-full lg:w-[440px] p-5 sm:p-7 flex flex-col justify-between overflow-y-auto max-h-[90vh] transition-colors ${
+              isLight ? 'bg-white text-zinc-900' : 'bg-[#0e0f14] text-zinc-100'
             }`}
           >
-            <div className="space-y-6">
-              {/* Category & Status Badges */}
-              <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="space-y-4">
+              {/* Category & Status Badges (padded right so Close button never overlaps) */}
+              <div className="flex items-center gap-2 flex-wrap pr-12">
                 <span
-                  className={`text-xs uppercase tracking-widest font-mono-tech px-2.5 py-1 rounded border ${
+                  className={`text-[11px] uppercase tracking-wider font-mono-tech px-2.5 py-1 rounded-full border ${
                     isLight
                       ? 'bg-amber-100/70 text-amber-900 border-amber-300'
                       : 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
@@ -356,13 +386,13 @@ export default function ArtworkDetailModal({
                   {artwork.categoryName}
                 </span>
                 <span
-                  className={`flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded border ${
+                  className={`flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full border ${
                     isLight
                       ? 'text-emerald-800 bg-emerald-50 border-emerald-300'
                       : 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
                   }`}
                 >
-                  <CheckCircle className="w-3.5 h-3.5" />
+                  <CheckCircle className="w-3 h-3" />
                   <span>Free High-Res Download</span>
                 </span>
               </div>
@@ -503,7 +533,7 @@ export default function ArtworkDetailModal({
 
             {/* Bottom Actions: High-Res Download & Inquire */}
             <div
-              className={`pt-6 mt-6 border-t space-y-3 ${
+              className={`pt-4 mt-4 border-t space-y-2.5 ${
                 isLight ? 'border-zinc-200' : 'border-white/10'
               }`}
             >
@@ -534,12 +564,12 @@ export default function ArtworkDetailModal({
               <button
                 onClick={handleDownloadOriginal}
                 disabled={isDownloading}
-                className={`w-full py-4 px-6 rounded-xl font-bold uppercase tracking-wider text-xs shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                className={`w-full py-4 px-6 rounded-2xl font-bold uppercase tracking-wider text-xs transition-all duration-200 active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 ${
                   isDownloaded
                     ? 'bg-emerald-500 text-black shadow-emerald-500/20'
                     : isLight
-                    ? 'bg-gradient-to-r from-amber-400 to-amber-500 hover:brightness-105 text-zinc-950 shadow-[0_4px_20px_rgba(212,175,55,0.3)]'
-                    : 'bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-400 text-black shadow-[0_0_25px_rgba(245,158,11,0.3)]'
+                    ? 'bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_6px_22px_rgba(212,175,55,0.28)]'
+                    : 'bg-gradient-to-b from-amber-400 to-amber-500 hover:brightness-105 text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_28px_rgba(245,158,11,0.3)]'
                 }`}
               >
                 {isDownloaded ? (
@@ -566,10 +596,10 @@ export default function ArtworkDetailModal({
                   onClose();
                   onInquireArtwork?.(artwork);
                 }}
-                className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors cursor-pointer text-center border ${
+                className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-all duration-200 active:scale-[0.98] cursor-pointer text-center border ${
                   isLight
-                    ? 'text-zinc-700 hover:text-black border-zinc-200 hover:border-zinc-300 bg-zinc-100/70 hover:bg-zinc-200/50'
-                    : 'text-zinc-400 hover:text-zinc-200 border-zinc-800 hover:border-zinc-700 bg-zinc-900/50'
+                    ? 'text-zinc-700 hover:text-black border-black/8 hover:border-black/15 bg-zinc-100/80 hover:bg-zinc-200/70'
+                    : 'text-zinc-300 hover:text-white border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10'
                 }`}
               >
                 Request Custom Drawing or Inquire About Piece
@@ -578,6 +608,5 @@ export default function ArtworkDetailModal({
           </div>
         </motion.div>
       </div>
-    </AnimatePresence>
   );
 }

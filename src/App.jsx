@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { ARTWORKS_DATA, ARTWORK_CATEGORIES } from './data/artworksData';
 import { THEMES, getTheme, DEFAULT_THEME_ID } from './data/themesData';
 import Navbar from './components/ui/Navbar';
@@ -7,7 +8,7 @@ import GalleryGrid from './components/ui/GalleryGrid';
 import ArtworkDetailModal from './components/ui/ArtworkDetailModal';
 import CommissionSection from './components/ui/CommissionSection';
 import Footer from './components/ui/Footer';
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -118,149 +119,187 @@ export default function App() {
   };
 
   return (
-    <div
-      className={`min-h-screen transition-colors duration-500 flex flex-col theme-${theme} ${
-        activeThemeConfig.bgClass
-      } ${
-        isDarkroomMode ? 'darkroom-active' : ''
-      } selection:bg-amber-500/20 selection:text-amber-200`}
-    >
-      {/* Top Navbar */}
-      <Navbar
-        currentTheme={theme}
-        onSelectTheme={handleSelectTheme}
-        onOpenCommission={handleOpenCommissionDirect}
-      />
+    <MotionConfig reducedMotion="user">
+      <div
+        className={`relative min-h-screen transition-[background-color,color] duration-500 ease-apple flex flex-col theme-${theme} ${
+          activeThemeConfig.bgClass
+        } ${
+          isDarkroomMode ? 'darkroom-active' : ''
+        } selection:bg-amber-500/20 selection:text-amber-200`}
+      >
+        {/* Subtle ambient gallery spotlight aura */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none fixed inset-x-0 top-0 h-[420px] z-0 transition-opacity duration-700 ${
+            activeThemeConfig.isLight
+              ? 'bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(212,175,55,0.08),transparent)]'
+              : theme === 'darkroom'
+              ? 'bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(239,68,68,0.09),transparent)]'
+              : theme === 'midnight'
+              ? 'bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(56,189,248,0.09),transparent)]'
+              : 'bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(212,175,55,0.1),transparent)]'
+          }`}
+        />
 
-      {/* Main Content Area */}
-      <main className="flex-1 pt-24">
-        {/* Darkroom Safelight Status Banner when Active */}
-        {isDarkroomMode && (
-          <div className="bg-red-950/40 border-y border-red-500/30 py-2 px-4 backdrop-blur-md sticky top-20 z-30 transition-all">
-            <div className="max-w-7xl mx-auto flex items-center justify-between text-xs font-mono-tech text-red-300">
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                <span className="tracking-widest uppercase font-semibold">
-                  DARKROOM SAFELIGHT ACTIVE: HIGH-CONTRAST B&W MODE
-                </span>
-              </span>
-              <button
-                onClick={() => handleSelectTheme('atelier')}
-                className="underline hover:text-white cursor-pointer"
+        {/* Top Navbar */}
+        <Navbar
+          currentTheme={theme}
+          onSelectTheme={handleSelectTheme}
+          onOpenCommission={handleOpenCommissionDirect}
+        />
+
+        {/* Main Content Area */}
+        <main className="relative z-10 flex-1 pt-24">
+          {/* Darkroom Safelight Status Banner when Active */}
+          <AnimatePresence>
+            {isDarkroomMode && (
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="bg-red-950/45 border-y border-red-500/30 py-2 px-4 backdrop-blur-xl backdrop-saturate-150 sticky top-20 z-30"
               >
-                Exit Darkroom [D]
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Exhibition Hero & Header */}
-        <section id="gallery-section" className="relative pt-6 pb-2">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-            <h1
-              className={`font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight ${
-                activeThemeConfig.isLight ? 'text-zinc-900' : 'text-zinc-100'
-              }`}
-            >
-              {activeThemeConfig.tagline}
-            </h1>
-
-            <p
-              className={`text-xs sm:text-base max-w-2xl mx-auto font-serif-elegant italic leading-relaxed ${
-                activeThemeConfig.isLight ? 'text-zinc-600' : 'text-zinc-400'
-              }`}
-            >
-              Explore 26 original works in fine graphite, willow charcoal, Japanese manga ink, and devotional color.
-              Move your cursor over any drawing to cast an ambient spotlight beam, or click to inspect and download in master resolution.
-            </p>
-
-            {/* Search Bar */}
-            <div className="max-w-md mx-auto pt-2">
-              <div className="relative">
-                <Search
-                  className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
-                    activeThemeConfig.isLight ? 'text-zinc-400' : 'text-zinc-500'
-                  }`}
-                />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search drawings by title, tag or medium..."
-                  className={`w-full pl-10 pr-4 py-2.5 rounded-full text-xs transition-colors shadow-inner border focus:outline-none ${
-                    theme === 'light'
-                      ? 'bg-white border-zinc-300 text-zinc-900 placeholder-zinc-400 focus:border-amber-600/70 shadow-sm'
-                      : theme === 'darkroom'
-                      ? 'bg-black/90 border-red-900/40 focus:border-red-500/70 text-zinc-200 placeholder-zinc-500'
-                      : theme === 'midnight'
-                      ? 'bg-slate-950/90 border-sky-900/40 focus:border-sky-500/70 text-zinc-200 placeholder-zinc-500'
-                      : theme === 'sepia'
-                      ? 'bg-stone-950/90 border-amber-900/40 focus:border-amber-600/70 text-zinc-200 placeholder-zinc-500'
-                      : 'bg-zinc-900/80 border-white/10 focus:border-amber-500/60 text-zinc-200 placeholder-zinc-500'
-                  }`}
-                />
-                {searchQuery && (
+                <div className="max-w-7xl mx-auto flex items-center justify-between text-xs font-mono-tech text-red-300">
+                  <span className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                    <span className="tracking-widest uppercase font-semibold">
+                      DARKROOM SAFELIGHT ACTIVE: HIGH-CONTRAST B&W MODE
+                    </span>
+                  </span>
                   <button
-                    onClick={() => setSearchQuery('')}
-                    className={`absolute right-3.5 top-1/2 -translate-y-1/2 text-xs cursor-pointer ${
-                      theme === 'light' ? 'text-zinc-400 hover:text-zinc-600' : 'text-zinc-500 hover:text-zinc-300'
-                    }`}
+                    onClick={() => handleSelectTheme('atelier')}
+                    className="underline hover:text-white cursor-pointer transition-colors"
                   >
-                    Clear
+                    Exit Darkroom [D]
                   </button>
-                )}
-              </div>
-            </div>
-
-            {/* Dynamic Category Filter Bar */}
-            <div className="pt-2">
-              <CategoryFilter
-                selectedCategory={selectedCategory}
-                onSelectCategory={handleSelectCategory}
-                artworkCounts={artworkCounts}
-                isLight={activeThemeConfig.isLight}
-              />
-            </div>
-          </div>
-
-          {/* Clean 2D Museum Gallery Grid with Dynamic Theme & Spotlight Cursor Follow */}
-          <div className="mt-4">
-            {filteredArtworks.length > 0 ? (
-              <GalleryGrid
-                artworks={filteredArtworks}
-                theme={theme}
-                isDarkroomMode={isDarkroomMode}
-                onInspectArtwork={(art) => setInspectingArtwork(art)}
-              />
-            ) : (
-              <div className={`py-20 text-center font-mono-tech text-sm ${activeThemeConfig.isLight ? 'text-zinc-500' : 'text-zinc-500'}`}>
-                No drawings found matching "{searchQuery}". Try selecting another category or clearing your search.
-              </div>
+                </div>
+              </motion.div>
             )}
-          </div>
-        </section>
+          </AnimatePresence>
 
-        {/* Custom Commission & Inquiries Section */}
-        <CommissionSection
-          theme={theme}
-          prefilledArtwork={prefilledArtwork}
-          onClearPrefilledArtwork={() => setPrefilledArtwork(null)}
-        />
-      </main>
+          {/* Exhibition Hero & Header */}
+          <section id="gallery-section" className="relative pt-8 pb-4">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5"
+            >
+              <h1
+                className={`font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.02em] transition-colors duration-500 ${
+                  activeThemeConfig.isLight ? 'text-[#1d1d1f]' : 'text-zinc-100'
+                }`}
+              >
+                {activeThemeConfig.tagline}
+              </h1>
 
-      {/* High-Res Studio Zoom Detail Modal with Spotlight & Download */}
-      {inspectingArtwork && (
-        <ArtworkDetailModal
-          artwork={inspectingArtwork}
-          theme={theme}
-          isDarkroomMode={isDarkroomMode}
-          onClose={() => setInspectingArtwork(null)}
-          onInquireArtwork={handleInquireFromModal}
-        />
-      )}
+              <p
+                className={`text-sm sm:text-[17px] max-w-2xl mx-auto font-serif-elegant italic leading-relaxed transition-colors duration-500 ${
+                  activeThemeConfig.isLight ? 'text-zinc-600' : 'text-zinc-400'
+                }`}
+              >
+                Explore 26 original works in fine graphite, willow charcoal, Japanese manga ink, and devotional color.
+                Move your cursor over any drawing to cast an ambient spotlight beam, or click to inspect and download in master resolution.
+              </p>
 
-      {/* Footer */}
-      <Footer theme={theme} />
-    </div>
+              {/* Apple Spotlight-style Search Bar */}
+              <div className="max-w-md mx-auto pt-1">
+                <div className="relative group">
+                  <Search
+                    className={`w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 transition-colors ${
+                      activeThemeConfig.isLight
+                        ? 'text-zinc-400 group-focus-within:text-amber-700'
+                        : 'text-zinc-500 group-focus-within:text-amber-400'
+                    }`}
+                  />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search drawings by title, tag or medium..."
+                    className={`w-full pl-11 pr-16 py-3 rounded-full text-xs sm:text-[13px] transition-all duration-300 ease-apple border focus:outline-none backdrop-blur-xl ${
+                      theme === 'light'
+                        ? 'bg-white/90 border-zinc-200/90 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-amber-500/80 focus:ring-4 focus:ring-amber-500/12 shadow-[0_2px_14px_rgba(0,0,0,0.04)]'
+                        : theme === 'darkroom'
+                        ? 'bg-zinc-950/80 border-red-900/40 focus:border-red-500/70 focus:ring-4 focus:ring-red-500/15 text-zinc-100 placeholder-zinc-500 shadow-inner'
+                        : theme === 'midnight'
+                        ? 'bg-slate-950/80 border-sky-900/40 focus:border-sky-400/70 focus:ring-4 focus:ring-sky-400/15 text-zinc-100 placeholder-zinc-500 shadow-inner'
+                        : theme === 'sepia'
+                        ? 'bg-stone-950/80 border-amber-900/40 focus:border-amber-500/70 focus:ring-4 focus:ring-amber-500/15 text-zinc-100 placeholder-zinc-500 shadow-inner'
+                        : 'bg-zinc-900/75 border-white/10 focus:bg-zinc-900/95 focus:border-amber-500/60 focus:ring-4 focus:ring-amber-500/15 text-zinc-100 placeholder-zinc-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
+                    }`}
+                  />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Clear"
+                      className={`absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all active:scale-95 cursor-pointer ${
+                        theme === 'light'
+                          ? 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 hover:text-zinc-900'
+                          : 'bg-white/10 text-zinc-300 hover:bg-white/15 hover:text-white'
+                      }`}
+                    >
+                      <X className="w-3 h-3" />
+                      <span>Clear</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Dynamic Category Filter Bar */}
+              <div className="pt-2">
+                <CategoryFilter
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={handleSelectCategory}
+                  artworkCounts={artworkCounts}
+                  isLight={activeThemeConfig.isLight}
+                />
+              </div>
+            </motion.div>
+
+            {/* Clean 2D Museum Gallery Grid with Dynamic Theme & Spotlight Cursor Follow */}
+            <div className="mt-4">
+              {filteredArtworks.length > 0 ? (
+                <GalleryGrid
+                  artworks={filteredArtworks}
+                  theme={theme}
+                  isDarkroomMode={isDarkroomMode}
+                  onInspectArtwork={(art) => setInspectingArtwork(art)}
+                />
+              ) : (
+                <div className="py-20 text-center font-mono-tech text-sm text-zinc-500">
+                  No drawings found matching "{searchQuery}". Try selecting another category or clearing your search.
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Custom Commission & Inquiries Section */}
+          <CommissionSection
+            theme={theme}
+            prefilledArtwork={prefilledArtwork}
+            onClearPrefilledArtwork={() => setPrefilledArtwork(null)}
+          />
+        </main>
+
+        {/* High-Res Studio Zoom Detail Modal with smooth macOS Quick-Look AnimatePresence */}
+        <AnimatePresence>
+          {inspectingArtwork && (
+            <ArtworkDetailModal
+              key={inspectingArtwork.id}
+              artwork={inspectingArtwork}
+              theme={theme}
+              isDarkroomMode={isDarkroomMode}
+              onClose={() => setInspectingArtwork(null)}
+              onInquireArtwork={handleInquireFromModal}
+            />
+          )}
+        </AnimatePresence>
+
+        {/* Footer */}
+        <Footer theme={theme} />
+      </div>
+    </MotionConfig>
   );
 }

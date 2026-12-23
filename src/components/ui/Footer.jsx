@@ -93,19 +93,19 @@ export default function Footer({ theme = 'atelier' }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="collector@domain.com"
-                  className={`flex-1 px-3.5 py-2.5 rounded-xl ${
+                  className={`flex-1 px-3.5 py-2.5 rounded-xl transition-all duration-200 ${
                     isLight
-                      ? 'bg-white border border-zinc-300 text-zinc-900 placeholder-zinc-400 focus:border-amber-600/80 shadow-sm'
-                      : 'bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:border-amber-500/80'
+                      ? 'bg-white border border-black/12 text-zinc-900 placeholder-zinc-400 focus:border-amber-500/80 focus:ring-4 focus:ring-amber-500/12 shadow-xs'
+                      : 'bg-zinc-900/90 border border-white/10 text-zinc-100 placeholder-zinc-600 focus:border-amber-500/80 focus:ring-4 focus:ring-amber-500/12'
                   } text-xs focus:outline-none`}
                 />
                 <button
                   type="submit"
-                  className={`px-4 py-2.5 rounded-xl ${
+                  className={`px-4 py-2.5 rounded-xl active:scale-[0.97] ${
                     isLight
-                      ? 'bg-amber-600 text-white hover:bg-amber-700 shadow-sm'
+                      ? 'bg-gradient-to-b from-amber-400 to-amber-500 text-zinc-950 hover:brightness-105 shadow-xs'
                       : 'bg-amber-500/20 text-amber-200 border border-amber-500/40 hover:bg-amber-500/30'
-                  } text-xs font-semibold uppercase tracking-wider cursor-pointer transition-colors`}
+                  } text-xs font-semibold uppercase tracking-wider cursor-pointer transition-all`}
                 >
                   Join
                 </button>
@@ -121,7 +121,7 @@ export default function Footer({ theme = 'atelier' }) {
           </div>
           <button
             onClick={scrollToTop}
-            className={`flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
               isLight ? 'text-zinc-600 hover:text-amber-700' : 'text-zinc-500 hover:text-amber-300'
             }`}
           >

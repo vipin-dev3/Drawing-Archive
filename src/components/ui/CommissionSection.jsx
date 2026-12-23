@@ -120,14 +120,14 @@ export default function CommissionSection({
               <div
                 key={tier.id}
                 onClick={() => setSelectedTier(tier.id)}
-                className={`relative p-6 rounded-2xl cursor-pointer transition-all border flex flex-col justify-between ${
+                className={`relative p-6 rounded-[20px] cursor-pointer transition-all duration-300 ease-apple active:scale-[0.985] border flex flex-col justify-between ${
                   isSelected
                     ? isLight
-                      ? 'bg-amber-50/95 border-amber-500/80 shadow-[0_4px_24px_rgba(212,175,55,0.22)]'
-                      : 'bg-amber-500/10 border-amber-500/60 shadow-[0_0_25px_rgba(245,158,11,0.2)]'
+                      ? 'bg-amber-50/90 border-amber-500/75 shadow-[0_8px_28px_rgba(212,175,55,0.18)]'
+                      : 'bg-amber-500/12 border-amber-400/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_rgba(245,158,11,0.16)]'
                     : isLight
-                    ? 'bg-white border-zinc-200/90 hover:border-zinc-300 shadow-xs'
-                    : 'bg-zinc-950/60 border-white/5 hover:border-white/20'
+                    ? 'bg-white border-black/8 hover:border-black/18 hover:-translate-y-0.5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]'
+                    : 'bg-zinc-950/75 border-white/8 hover:border-white/20 hover:-translate-y-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
                 }`}
               >
                 {tier.popular && (
@@ -180,36 +180,50 @@ export default function CommissionSection({
 
       {/* Main Form Card */}
       <div
-        className={`max-w-4xl mx-auto rounded-3xl overflow-hidden border transition-all ${
+        className={`max-w-4xl mx-auto rounded-[28px] overflow-hidden border transition-all duration-500 ease-apple ${
           isLight
-            ? 'bg-white border-zinc-200/90 shadow-[0_12px_40px_rgba(0,0,0,0.06)]'
-            : 'bg-zinc-950/90 border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.8)]'
+            ? 'bg-white border-black/8 shadow-[0_18px_50px_rgba(0,0,0,0.06)]'
+            : 'bg-zinc-950/88 border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_24px_64px_rgba(0,0,0,0.75)]'
         }`}
       >
         {/* If prefilled artwork banner */}
         {prefilledArtwork && (
-          <div className="p-4 sm:p-6 bg-gradient-to-r from-amber-950/40 via-zinc-900/60 to-zinc-950 border-b border-amber-500/30 flex items-center justify-between gap-4">
+          <div
+            className={`p-4 sm:p-6 border-b flex items-center justify-between gap-4 ${
+              isLight
+                ? 'bg-gradient-to-r from-amber-50 via-white to-amber-50/40 border-amber-200'
+                : 'bg-gradient-to-r from-amber-950/35 via-zinc-900/60 to-zinc-950 border-amber-500/25'
+            }`}
+          >
             <div className="flex items-center gap-4">
               <img
                 src={prefilledArtwork.image}
                 alt={prefilledArtwork.title}
-                className="w-14 h-14 object-cover rounded-lg border border-amber-500/40"
+                className="w-14 h-14 object-cover rounded-xl border border-amber-500/40 shadow-sm"
               />
               <div>
-                <span className="text-[10px] uppercase font-mono-tech tracking-wider text-amber-400 block">
+                <span
+                  className={`text-[10px] uppercase font-mono-tech tracking-wider block ${
+                    isLight ? 'text-amber-800 font-semibold' : 'text-amber-400'
+                  }`}
+                >
                   Artwork Inquiry
                 </span>
-                <h4 className="font-display text-base font-bold text-zinc-100">
+                <h4 className={`font-display text-base font-bold ${isLight ? 'text-[#1d1d1f]' : 'text-zinc-100'}`}>
                   {prefilledArtwork.title} ({prefilledArtwork.year})
                 </h4>
-                <p className="text-xs text-zinc-400 font-mono-tech">
+                <p className={`text-xs font-mono-tech ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>
                   {prefilledArtwork.medium} • {prefilledArtwork.dimensions}
                 </p>
               </div>
             </div>
             <button
               onClick={onClearPrefilledArtwork}
-              className="p-1.5 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white"
+              className={`p-2 rounded-full transition-all active:scale-90 cursor-pointer ${
+                isLight
+                  ? 'hover:bg-black/6 text-zinc-500 hover:text-black'
+                  : 'hover:bg-white/10 text-zinc-400 hover:text-white'
+              }`}
               title="Switch to custom commission"
             >
               <X className="w-4 h-4" />
@@ -301,7 +315,11 @@ export default function CommissionSection({
                           onChange={(e) => setFramedOption(e.target.checked)}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                        <div
+                          className={`w-11 h-6 rounded-full peer peer-focus:outline-none after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-sm after:transition-all after:duration-300 peer-checked:after:translate-x-full peer-checked:bg-amber-500 transition-colors duration-300 ${
+                            isLight ? 'bg-zinc-300' : 'bg-zinc-700'
+                          }`}
+                        />
                       </label>
                     </div>
                   </div>
@@ -409,7 +427,7 @@ export default function CommissionSection({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider text-black bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-400 shadow-[0_0_30px_rgba(245,158,11,0.35)] transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-xs uppercase tracking-wider text-black bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_28px_rgba(245,158,11,0.3)] transition-all duration-200 active:scale-[0.97] cursor-pointer flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2">
@@ -429,38 +447,53 @@ export default function CommissionSection({
               /* Success Screen */
               <motion.div
                 key="commission-success"
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="py-12 px-6 text-center space-y-6"
               >
-                <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center mx-auto">
+                <div
+                  className={`w-16 h-16 rounded-full border flex items-center justify-center mx-auto ${
+                    isLight
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-600'
+                      : 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                  }`}
+                >
                   <CheckCircle className="w-8 h-8" />
                 </div>
 
                 <div className="max-w-md mx-auto">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-zinc-100">
+                  <h3 className={`font-display text-2xl sm:text-3xl font-bold ${isLight ? 'text-[#1d1d1f]' : 'text-zinc-100'}`}>
                     Request Received
                   </h3>
-                  <p className="text-sm text-zinc-400 mt-2">
-                    Thank you, <span className="text-zinc-200 font-semibold">{formData.name}</span>. Your custom drawing inquiry has been submitted. AVATAR will reach out to you within 24 to 48 hours.
+                  <p className={`text-sm mt-2 ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                    Thank you, <span className={`font-semibold ${isLight ? 'text-zinc-900' : 'text-zinc-200'}`}>{formData.name}</span>. Your custom drawing inquiry has been submitted. AVATAR will reach out to you within 24 to 48 hours.
                   </p>
                 </div>
 
-                <div className="max-w-sm mx-auto p-4 rounded-xl bg-zinc-900 border border-white/10 text-left font-mono-tech text-xs space-y-2">
-                  <div className="flex justify-between text-zinc-400">
+                <div
+                  className={`max-w-sm mx-auto p-4 rounded-2xl border text-left font-mono-tech text-xs space-y-2 ${
+                    isLight ? 'bg-zinc-50 border-black/8' : 'bg-zinc-900 border-white/10'
+                  }`}
+                >
+                  <div className={`flex justify-between ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>
                     <span>Reference ID:</span>
-                    <span className="text-amber-400 font-bold">{orderReference}</span>
+                    <span className={`font-bold ${isLight ? 'text-amber-700' : 'text-amber-400'}`}>{orderReference}</span>
                   </div>
-                  <div className="flex justify-between text-zinc-400">
+                  <div className={`flex justify-between ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>
                     <span>Contact Email:</span>
-                    <span className="text-zinc-200 truncate">{formData.email}</span>
+                    <span className={`truncate ${isLight ? 'text-zinc-900' : 'text-zinc-200'}`}>{formData.email}</span>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="px-6 py-2.5 rounded-full border border-zinc-800 text-xs text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                  className={`px-6 py-2.5 rounded-full border text-xs transition-all active:scale-95 cursor-pointer ${
+                    isLight
+                      ? 'border-black/12 text-zinc-600 hover:text-black hover:bg-black/4'
+                      : 'border-white/12 text-zinc-400 hover:text-white hover:bg-white/6'
+                  }`}
                 >
                   Submit Another Request
                 </button>
