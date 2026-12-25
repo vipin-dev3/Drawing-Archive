@@ -32,7 +32,7 @@ async function main() {
   const viteBin = path.resolve(process.cwd(), 'node_modules/vite/bin/vite.js');
   const server = spawn(
     process.execPath,
-    [viteBin, 'preview', '--host', '127.0.0.1', '--port', String(PREVIEW_PORT), '--strictPort'],
+    [viteBin, 'preview', '--host', '127.0.0.1', '--port', String(PREVIEW_PORT), '--strictPort', '--bypass-lock'],
     { stdio: 'ignore' },
   );
 

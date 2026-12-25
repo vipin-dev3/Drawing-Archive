@@ -6,23 +6,33 @@
     --bg-surface: #0f0f13;
     --border-subtle: rgba(255, 255, 255, 0.08);
     --gold-primary: #c5a059;
+    --theme-accent: #d4af37;
     --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html {
+    background-color: var(--bg-dark);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: #070709;
+    background-color: var(--bg-dark);
     color: #e4e4e7;
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     margin: 0;
     padding: 0;
     transition: background-color 0.55s var(--ease-apple), color 0.4s var(--ease-apple);
+  }
+
+  /* Consistent accessible focus-visible ring across dark and light surfaces */
+  :focus-visible {
+    outline: 2px solid var(--theme-accent, #d4af37);
+    outline-offset: 2px;
   }
 
   /* Refined slim scrollbar */
@@ -47,6 +57,22 @@
     border: 2px solid transparent;
     background-clip: content-box;
   }
+}
+
+/* Smooth touch horizontal scrolling without visible bar clutter */
+.horizontal-scroll-touch {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.horizontal-scroll-touch::-webkit-scrollbar {
+  display: none;
+}
+
+/* Crisp numeric alignment for artwork dimensions, counts, and timestamps */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .font-display {
@@ -188,13 +214,13 @@
   --bg-dark: #f5f5f7;
   --bg-surface: #ffffff;
   --border-subtle: rgba(0, 0, 0, 0.08);
-  --theme-accent: #c5a059;
+  --theme-accent: #b45309;
   background-color: #f5f5f7 !important;
   color: #1d1d1f !important;
 }
 
 .theme-light header {
-  background-color: rgba(245, 245, 247, 0.78) !important;
+  background-color: rgba(245, 245, 247, 0.82) !important;
   backdrop-filter: saturate(180%) blur(22px) !important;
   -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
   border-bottom-color: rgba(0, 0, 0, 0.07) !important;
@@ -215,7 +241,7 @@
 }
 
 .theme-light .category-filter-bar {
-  background-color: rgba(255, 255, 255, 0.82) !important;
+  background-color: rgba(255, 255, 255, 0.86) !important;
   backdrop-filter: saturate(180%) blur(22px) !important;
   -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
   border-color: rgba(0, 0, 0, 0.07) !important;
@@ -294,4 +320,19 @@
     rgba(240, 240, 245, 0) 70%
   );
   mix-blend-mode: soft-light;
+}
+
+/* Accessibility: honor reduced-motion preference for CSS animations and pulses */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

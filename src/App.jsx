@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { ARTWORKS_DATA, ARTWORK_CATEGORIES } from './data/artworksData';
 import { THEMES, getTheme, DEFAULT_THEME_ID } from './data/themesData';
@@ -8,6 +8,7 @@ import GalleryGrid from './components/ui/GalleryGrid';
 import ArtworkDetailModal from './components/ui/ArtworkDetailModal';
 import CommissionSection from './components/ui/CommissionSection';
 import Footer from './components/ui/Footer';
+import MobileTabBar from './components/ui/MobileTabBar';
 import { Search, X } from 'lucide-react';
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [inspectingArtwork, setInspectingArtwork] = useState(null);
   const [prefilledArtwork, setPrefilledArtwork] = useState(null);
+  const searchInputRef = useRef(null);
 
   // Theme state: 'atelier', 'light', 'darkroom', 'midnight', 'sepia'
   const [theme, setTheme] = useState(() => {
@@ -37,8 +39,16 @@ export default function App() {
     }
   };
 
-  // Synchronize <html> root class for light/dark mode
+  const handleCycleTheme = () => {
+    const themeIds = THEMES.map((t) => t.id);
+    const currentIndex = themeIds.indexOf(theme);
+    const nextTheme = themeIds[(currentIndex + 1) % themeIds.length];
+    handleSelectTheme(nextTheme);
+  };
+
+  // Synchronize <html>, <body>, and mobile status bar theme-color to active theme
   useEffect(() => {
+    const surface = activeThemeConfig.surfaceHex || '#070709';
     if (activeThemeConfig.isLight) {
       document.documentElement.classList.remove('dark');
       document.documentElement.classList.add('light');
@@ -46,7 +56,14 @@ export default function App() {
       document.documentElement.classList.remove('light');
       document.documentElement.classList.add('dark');
     }
-  }, [activeThemeConfig.isLight]);
+    document.documentElement.style.backgroundColor = surface;
+    document.body.style.backgroundColor = surface;
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', surface);
+    }
+  }, [activeThemeConfig]);
 
   // Compute artwork count per category
   const artworkCounts = useMemo(() => {
@@ -118,10 +135,18 @@ export default function App() {
     }
   };
 
+  const handleFocusSearch = () => {
+    const input = searchInputRef.current;
+    if (input) {
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => input.focus({ preventScroll: true }), 250);
+    }
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`relative min-h-screen transition-[background-color,color] duration-500 ease-apple flex flex-col theme-${theme} ${
+        className={`relative min-h-[100dvh] overflow-x-clip transition-[background-color,color] duration-500 ease-apple flex flex-col theme-${theme} ${
           activeThemeConfig.bgClass
         } ${
           isDarkroomMode ? 'darkroom-active' : ''
@@ -149,7 +174,7 @@ export default function App() {
         />
 
         {/* Main Content Area */}
-        <main className="relative z-10 flex-1 pt-24">
+        <main className="relative z-10 flex-1 pt-[calc(4.5rem+env(safe-area-inset-top))] sm:pt-[calc(5.75rem+env(safe-area-inset-top))]">
           {/* Darkroom Safelight Status Banner when Active */}
           <AnimatePresence>
             {isDarkroomMode && (
@@ -158,18 +183,19 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-red-950/45 border-y border-red-500/30 py-2 px-4 backdrop-blur-xl backdrop-saturate-150 sticky top-20 z-30"
+                className="bg-red-950/45 border-y border-red-500/30 py-1.5 px-4 backdrop-blur-xl backdrop-saturate-150 sticky top-[calc(4rem+env(safe-area-inset-top))] sm:top-[calc(5rem+env(safe-area-inset-top))] z-30"
               >
-                <div className="max-w-7xl mx-auto flex items-center justify-between text-xs font-mono-tech text-red-300">
-                  <span className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                    <span className="tracking-widest uppercase font-semibold">
+                <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 text-[11px] sm:text-xs font-mono-tech text-red-300">
+                  <span className="flex items-center gap-2 min-w-0">
+                    <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
+                    <span className="tracking-wider sm:tracking-widest uppercase font-semibold truncate">
                       DARKROOM SAFELIGHT ACTIVE: HIGH-CONTRAST B&W MODE
                     </span>
                   </span>
                   <button
+                    type="button"
                     onClick={() => handleSelectTheme('atelier')}
-                    className="underline hover:text-white cursor-pointer transition-colors"
+                    className="min-h-[44px] px-2 shrink-0 underline hover:text-white cursor-pointer transition-colors"
                   >
                     Exit Darkroom [D]
                   </button>
@@ -179,15 +205,15 @@ export default function App() {
           </AnimatePresence>
 
           {/* Exhibition Hero & Header */}
-          <section id="gallery-section" className="relative pt-8 pb-4">
+          <section id="gallery-section" className="relative pt-5 sm:pt-8 pb-4">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5"
+              className="max-w-7xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 lg:px-8 text-center space-y-4 sm:space-y-5"
             >
               <h1
-                className={`font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.02em] transition-colors duration-500 ${
+                className={`font-display text-[clamp(1.85rem,5.2vw,3.75rem)] leading-[1.08] font-bold tracking-[-0.02em] transition-colors duration-500 ${
                   activeThemeConfig.isLight ? 'text-[#1d1d1f]' : 'text-zinc-100'
                 }`}
               >
@@ -195,7 +221,7 @@ export default function App() {
               </h1>
 
               <p
-                className={`text-sm sm:text-[17px] max-w-2xl mx-auto font-serif-elegant italic leading-relaxed transition-colors duration-500 ${
+                className={`text-[clamp(0.95rem,1.5vw,1.125rem)] max-w-2xl mx-auto font-serif-elegant italic leading-relaxed transition-colors duration-500 ${
                   activeThemeConfig.isLight ? 'text-zinc-600' : 'text-zinc-400'
                 }`}
               >
@@ -203,44 +229,51 @@ export default function App() {
                 Move your cursor over any drawing to cast an ambient spotlight beam, or click to inspect and download in master resolution.
               </p>
 
-              {/* Apple Spotlight-style Search Bar */}
+              {/* Apple Spotlight-style Search Bar (16px font on mobile prevents iOS focus zoom) */}
               <div className="max-w-md mx-auto pt-1">
                 <div className="relative group">
                   <Search
-                    className={`w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 transition-colors ${
+                    className={`w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none transition-colors ${
                       activeThemeConfig.isLight
-                        ? 'text-zinc-400 group-focus-within:text-amber-700'
-                        : 'text-zinc-500 group-focus-within:text-amber-400'
+                        ? 'text-zinc-500 group-focus-within:text-amber-700'
+                        : 'text-zinc-400 group-focus-within:text-amber-400'
                     }`}
                   />
                   <input
-                    type="text"
+                    id="archive-search"
+                    ref={searchInputRef}
+                    type="search"
+                    inputMode="search"
+                    enterKeyHint="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search drawings by title, tag or medium..."
-                    className={`w-full pl-11 pr-16 py-3 rounded-full text-xs sm:text-[13px] transition-all duration-300 ease-apple border focus:outline-none backdrop-blur-xl ${
+                    placeholder="Search title, tag, or medium..."
+                    className={`w-full min-h-[48px] pl-11 ${
+                      searchQuery ? 'pr-22' : 'pr-4'
+                    } py-3 rounded-full text-base sm:text-[13px] transition-all duration-300 ease-apple border focus:outline-none backdrop-blur-xl [&::-webkit-search-cancel-button]:hidden ${
                       theme === 'light'
-                        ? 'bg-white/90 border-zinc-200/90 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-amber-500/80 focus:ring-4 focus:ring-amber-500/12 shadow-[0_2px_14px_rgba(0,0,0,0.04)]'
+                        ? 'bg-white/92 border-zinc-300/90 text-zinc-900 placeholder-zinc-500 focus:bg-white focus:border-amber-500/80 focus:ring-4 focus:ring-amber-500/12 shadow-[0_2px_14px_rgba(0,0,0,0.04)]'
                         : theme === 'darkroom'
-                        ? 'bg-zinc-950/80 border-red-900/40 focus:border-red-500/70 focus:ring-4 focus:ring-red-500/15 text-zinc-100 placeholder-zinc-500 shadow-inner'
+                        ? 'bg-zinc-950/85 border-red-900/40 focus:border-red-500/70 focus:ring-4 focus:ring-red-500/15 text-zinc-100 placeholder-zinc-400 shadow-inner'
                         : theme === 'midnight'
-                        ? 'bg-slate-950/80 border-sky-900/40 focus:border-sky-400/70 focus:ring-4 focus:ring-sky-400/15 text-zinc-100 placeholder-zinc-500 shadow-inner'
+                        ? 'bg-slate-950/85 border-sky-900/40 focus:border-sky-400/70 focus:ring-4 focus:ring-sky-400/15 text-zinc-100 placeholder-zinc-400 shadow-inner'
                         : theme === 'sepia'
-                        ? 'bg-stone-950/80 border-amber-900/40 focus:border-amber-500/70 focus:ring-4 focus:ring-amber-500/15 text-zinc-100 placeholder-zinc-500 shadow-inner'
-                        : 'bg-zinc-900/75 border-white/10 focus:bg-zinc-900/95 focus:border-amber-500/60 focus:ring-4 focus:ring-amber-500/15 text-zinc-100 placeholder-zinc-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
+                        ? 'bg-stone-950/85 border-amber-900/40 focus:border-amber-500/70 focus:ring-4 focus:ring-amber-500/15 text-zinc-100 placeholder-zinc-400 shadow-inner'
+                        : 'bg-zinc-900/80 border-white/12 focus:bg-zinc-900/95 focus:border-amber-500/60 focus:ring-4 focus:ring-amber-500/15 text-zinc-100 placeholder-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]'
                     }`}
                   />
                   {searchQuery && (
                     <button
+                      type="button"
                       onClick={() => setSearchQuery('')}
                       aria-label="Clear"
-                      className={`absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all active:scale-95 cursor-pointer ${
+                      className={`absolute right-2 top-1/2 -translate-y-1/2 min-h-[38px] min-w-[44px] inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-all active:scale-95 cursor-pointer ${
                         theme === 'light'
-                          ? 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 hover:text-zinc-900'
-                          : 'bg-white/10 text-zinc-300 hover:bg-white/15 hover:text-white'
+                          ? 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900'
+                          : 'bg-white/12 text-zinc-200 hover:bg-white/18 hover:text-white'
                       }`}
                     >
-                      <X className="w-3 h-3" />
+                      <X className="w-3.5 h-3.5" />
                       <span>Clear</span>
                     </button>
                   )}
@@ -259,7 +292,7 @@ export default function App() {
             </motion.div>
 
             {/* Clean 2D Museum Gallery Grid with Dynamic Theme & Spotlight Cursor Follow */}
-            <div className="mt-4">
+            <div className="mt-3 sm:mt-4">
               {filteredArtworks.length > 0 ? (
                 <GalleryGrid
                   artworks={filteredArtworks}
@@ -268,7 +301,7 @@ export default function App() {
                   onInspectArtwork={(art) => setInspectingArtwork(art)}
                 />
               ) : (
-                <div className="py-20 text-center font-mono-tech text-sm text-zinc-500">
+                <div className={`py-20 px-4 text-center font-mono-tech text-sm ${activeThemeConfig.isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
                   No drawings found matching "{searchQuery}". Try selecting another category or clearing your search.
                 </div>
               )}
@@ -283,7 +316,17 @@ export default function App() {
           />
         </main>
 
-        {/* High-Res Studio Zoom Detail Modal with smooth macOS Quick-Look AnimatePresence */}
+        {/* Thumb-first Mobile Bottom Tab Bar (< md) */}
+        {!inspectingArtwork && (
+          <MobileTabBar
+            currentTheme={theme}
+            onCycleTheme={handleCycleTheme}
+            onFocusSearch={handleFocusSearch}
+            onJumpToCommission={handleOpenCommissionDirect}
+          />
+        )}
+
+        {/* High-Res Studio Zoom Detail Modal / Mobile Bottom Sheet */}
         <AnimatePresence>
           {inspectingArtwork && (
             <ArtworkDetailModal

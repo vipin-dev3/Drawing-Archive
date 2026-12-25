@@ -125,8 +125,9 @@ export default function StudioAudio({ isLight = false }) {
   return (
     <div className="flex items-center gap-2">
       <button
+        type="button"
         onClick={toggleSound}
-        className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ease-apple active:scale-[0.97] border backdrop-blur-xl cursor-pointer ${
+        className={`min-h-[44px] min-w-[44px] whitespace-nowrap shrink-0 flex items-center justify-center gap-2 px-3 sm:px-3.5 py-2 rounded-full text-xs font-medium transition-all duration-200 ease-apple active:scale-[0.97] border backdrop-blur-xl cursor-pointer ${
           isPlaying
             ? isLight
               ? 'bg-amber-100/90 border-amber-400 text-amber-900 shadow-xs'

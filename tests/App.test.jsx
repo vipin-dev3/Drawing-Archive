@@ -31,7 +31,7 @@ describe('App gallery integration', () => {
 
     await user.click(screen.getByRole('button', { name: /All Collections/i }));
 
-    const searchInput = screen.getByPlaceholderText('Search drawings by title, tag or medium...');
+    const searchInput = screen.getByPlaceholderText('Search title, tag, or medium...');
     await user.type(searchInput, 'Itachi');
     expect(screen.getByText('Itachi Uchiha: Crow & Tsukuyomi')).toBeInTheDocument();
     await waitFor(() => {
@@ -64,7 +64,7 @@ describe('App gallery integration', () => {
     render(<App />);
 
     // Typing 'd' inside search input must not toggle Darkroom
-    const searchInput = screen.getByPlaceholderText('Search drawings by title, tag or medium...');
+    const searchInput = screen.getByPlaceholderText('Search title, tag, or medium...');
     await user.type(searchInput, 'd');
     expect(screen.queryByText(/DARKROOM SAFELIGHT ACTIVE/i)).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Clear' }));

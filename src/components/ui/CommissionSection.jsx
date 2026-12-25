@@ -81,12 +81,15 @@ export default function CommissionSection({
   };
 
   return (
-    <section id="commission-section" className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section
+      id="commission-section"
+      className="relative py-20 sm:py-28 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    >
       {/* Background radial glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-amber-500/5 rounded-full blur-[160px] pointer-events-none" />
+      <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 w-[min(700px,100vw)] h-[min(700px,100vw)] bg-amber-500/5 rounded-full blur-[160px]" />
 
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
+      <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
         <span
           className={`text-xs font-mono-tech tracking-[0.25em] uppercase ${
             isLight ? 'text-amber-800 font-bold' : 'text-amber-400'
@@ -95,14 +98,14 @@ export default function CommissionSection({
           Private Commissions & Inquiries
         </span>
         <h2
-          className={`font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mt-3 ${
-            isLight ? 'text-zinc-900' : 'text-zinc-100'
+          className={`font-display text-[clamp(1.75rem,4.2vw,3rem)] leading-[1.12] font-bold tracking-tight mt-3 ${
+            isLight ? 'text-[#1d1d1f]' : 'text-zinc-100'
           }`}
         >
           Commission a Custom Drawing
         </h2>
         <p
-          className={`text-sm sm:text-base font-serif-elegant mt-3 ${
+          className={`text-[clamp(0.95rem,1.4vw,1.0625rem)] font-serif-elegant mt-3 ${
             isLight ? 'text-zinc-600' : 'text-zinc-400'
           }`}
         >
@@ -113,14 +116,15 @@ export default function CommissionSection({
 
       {/* Commission Tiers Cards */}
       {!prefilledArtwork && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10 sm:mb-14">
           {COMMISSION_TIERS.map((tier) => {
             const isSelected = selectedTier === tier.id;
             return (
-              <div
+              <button
+                type="button"
                 key={tier.id}
                 onClick={() => setSelectedTier(tier.id)}
-                className={`relative p-6 rounded-[20px] cursor-pointer transition-all duration-300 ease-apple active:scale-[0.985] border flex flex-col justify-between ${
+                className={`relative min-h-[120px] p-5 sm:p-6 rounded-[20px] text-left cursor-pointer transition-all duration-300 ease-apple active:scale-[0.985] border flex flex-col justify-between ${
                   isSelected
                     ? isLight
                       ? 'bg-amber-50/90 border-amber-500/75 shadow-[0_8px_28px_rgba(212,175,55,0.18)]'
@@ -153,12 +157,12 @@ export default function CommissionSection({
                 </div>
 
                 <div
-                  className={`mt-6 pt-4 border-t flex items-center justify-between ${
-                    isLight ? 'border-zinc-200' : 'border-white/5'
+                  className={`mt-6 pt-4 border-t w-full flex items-center justify-between ${
+                    isLight ? 'border-zinc-200' : 'border-white/8'
                   }`}
                 >
                   <span
-                    className={`text-[10px] uppercase font-mono-tech font-medium ${
+                    className={`text-[10px] uppercase font-mono-tech tabular-nums font-medium ${
                       isLight ? 'text-amber-800' : 'text-amber-400/90'
                     }`}
                   >
@@ -166,13 +170,13 @@ export default function CommissionSection({
                   </span>
                   <span
                     className={`text-xs font-mono-tech ${
-                      isLight ? 'text-zinc-500' : 'text-zinc-400'
+                      isLight ? 'text-zinc-600' : 'text-zinc-400'
                     }`}
                   >
                     Bespoke Original
                   </span>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -218,11 +222,13 @@ export default function CommissionSection({
               </div>
             </div>
             <button
+              type="button"
               onClick={onClearPrefilledArtwork}
-              className={`p-2 rounded-full transition-all active:scale-90 cursor-pointer ${
+              aria-label="Clear selected artwork inquiry"
+              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full transition-all active:scale-90 cursor-pointer shrink-0 ${
                 isLight
-                  ? 'hover:bg-black/6 text-zinc-500 hover:text-black'
-                  : 'hover:bg-white/10 text-zinc-400 hover:text-white'
+                  ? 'hover:bg-black/6 text-zinc-600 hover:text-black'
+                  : 'hover:bg-white/10 text-zinc-300 hover:text-white'
               }`}
               title="Switch to custom commission"
             >
@@ -231,7 +237,7 @@ export default function CommissionSection({
           </div>
         )}
 
-        <div className="p-6 sm:p-10">
+        <div className="p-5 sm:p-10">
           <AnimatePresence mode="wait">
             {!isSubmitted ? (
               <motion.form
@@ -240,17 +246,21 @@ export default function CommissionSection({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onSubmit={handleSubmit}
-                className="space-y-8"
+                className="space-y-6 sm:space-y-8"
               >
                 {/* Configuration Options */}
                 {!prefilledArtwork && (
                   <div className="space-y-6">
                     {/* Dimension Selection */}
                     <div>
-                      <label className="text-xs font-mono-tech text-zinc-400 uppercase tracking-wider block mb-3">
+                      <label
+                        className={`text-xs font-mono-tech uppercase tracking-wider block mb-3 ${
+                          isLight ? 'text-zinc-600' : 'text-zinc-400'
+                        }`}
+                      >
                         1. Select Preferred Drawing Scale
                       </label>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-2.5">
                         {[
                           { id: 'small', label: 'Studio Study', size: '30 × 40 cm' },
                           { id: 'medium', label: 'Gallery Standard', size: '50 × 70 cm' },
@@ -261,25 +271,25 @@ export default function CommissionSection({
                             type="button"
                             key={s.id}
                             onClick={() => setSelectedSize(s.id)}
-                            className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                            className={`min-h-[56px] p-3 rounded-xl border text-left transition-all active:scale-[0.98] cursor-pointer ${
                               selectedSize === s.id
                                 ? isLight
                                   ? 'bg-amber-100/80 border-amber-500 text-amber-950 font-semibold'
                                   : 'bg-amber-500/15 border-amber-500/60 text-white'
                                 : isLight
                                 ? 'bg-zinc-50 border-zinc-200 text-zinc-600 hover:border-zinc-300'
-                                : 'bg-zinc-900/60 border-white/5 text-zinc-400 hover:border-white/20'
+                                : 'bg-zinc-900/60 border-white/8 text-zinc-300 hover:border-white/20'
                             }`}
                           >
                             <span
                               className={`text-xs font-bold block ${
-                                isLight ? 'text-zinc-900' : 'text-zinc-200'
+                                isLight ? 'text-zinc-900' : 'text-zinc-100'
                               }`}
                             >
                               {s.label}
                             </span>
                             <span
-                              className={`text-[11px] font-mono-tech ${
+                              className={`text-[11px] font-mono-tech tabular-nums ${
                                 isLight ? 'text-amber-800' : 'text-amber-400/90'
                               }`}
                             >
@@ -291,24 +301,24 @@ export default function CommissionSection({
                     </div>
 
                     {/* Framing Option */}
-                    <div
-                      className={`flex items-center justify-between p-4 rounded-xl border ${
-                        isLight ? 'bg-zinc-50 border-zinc-200' : 'bg-zinc-900/40 border-white/5'
+                    <label
+                      className={`min-h-[56px] flex items-center justify-between gap-4 p-4 rounded-xl border cursor-pointer ${
+                        isLight ? 'bg-zinc-50 border-zinc-200' : 'bg-zinc-900/40 border-white/8'
                       }`}
                     >
                       <div>
                         <span
                           className={`text-xs font-semibold block ${
-                            isLight ? 'text-zinc-900' : 'text-zinc-200'
+                            isLight ? 'text-zinc-900' : 'text-zinc-100'
                           }`}
                         >
                           Include Custom Framing & Archival Matting
                         </span>
-                        <span className={`text-[11px] ${isLight ? 'text-zinc-600' : 'text-zinc-500'}`}>
+                        <span className={`text-[11px] ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
                           Handcrafted black oak frame with 100% cotton rag matting and protective UV glass.
                         </span>
                       </div>
-                      <label className="relative inline-flex items-center cursor-pointer ml-4">
+                      <span className="relative inline-flex items-center min-h-[44px] min-w-[44px] justify-end shrink-0">
                         <input
                           type="checkbox"
                           checked={framedOption}
@@ -316,12 +326,12 @@ export default function CommissionSection({
                           className="sr-only peer"
                         />
                         <div
-                          className={`w-11 h-6 rounded-full peer peer-focus:outline-none after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-sm after:transition-all after:duration-300 peer-checked:after:translate-x-full peer-checked:bg-amber-500 transition-colors duration-300 ${
+                          className={`w-11 h-6 rounded-full peer peer-focus-visible:ring-2 peer-focus-visible:ring-amber-500 after:content-[''] after:absolute after:top-1/2 after:-translate-y-1/2 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-sm after:transition-all after:duration-300 peer-checked:after:translate-x-5 peer-checked:bg-amber-500 transition-colors duration-300 ${
                             isLight ? 'bg-zinc-300' : 'bg-zinc-700'
                           }`}
                         />
-                      </label>
-                    </div>
+                      </span>
+                    </label>
                   </div>
                 )}
 
@@ -340,54 +350,62 @@ export default function CommissionSection({
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className={`text-xs block mb-1 ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                      <label htmlFor="commission-name" className={`text-xs block mb-1.5 ${isLight ? 'text-zinc-700' : 'text-zinc-300'}`}>
                         Your Name *
                       </label>
                       <input
+                        id="commission-name"
                         type="text"
+                        autoComplete="name"
+                        enterKeyHint="next"
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Liam Foster"
-                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-colors focus:outline-none ${
+                        className={`w-full min-h-[48px] px-4 py-3 rounded-xl border text-base sm:text-sm transition-colors focus:outline-none ${
                           isLight
-                            ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-amber-600'
-                            : 'bg-zinc-900 border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:border-amber-500/80'
+                            ? 'bg-zinc-50 border-zinc-300 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-amber-600'
+                            : 'bg-zinc-900 border-zinc-700 text-zinc-100 placeholder-zinc-500 focus:border-amber-500/80'
                         }`}
                       />
                     </div>
                     <div>
-                      <label className={`text-xs block mb-1 ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                      <label htmlFor="commission-email" className={`text-xs block mb-1.5 ${isLight ? 'text-zinc-700' : 'text-zinc-300'}`}>
                         Email Address *
                       </label>
                       <input
+                        id="commission-email"
                         type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        enterKeyHint="next"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="liam@example.com"
-                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-colors focus:outline-none ${
+                        className={`w-full min-h-[48px] px-4 py-3 rounded-xl border text-base sm:text-sm transition-colors focus:outline-none ${
                           isLight
-                            ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-amber-600'
-                            : 'bg-zinc-900 border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:border-amber-500/80'
+                            ? 'bg-zinc-50 border-zinc-300 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-amber-600'
+                            : 'bg-zinc-900 border-zinc-700 text-zinc-100 placeholder-zinc-500 focus:border-amber-500/80'
                         }`}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className={`text-xs block mb-1 ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                    <label htmlFor="commission-details" className={`text-xs block mb-1.5 ${isLight ? 'text-zinc-700' : 'text-zinc-300'}`}>
                       Subject, Reference Photos, or Special Vision
                     </label>
                     <textarea
+                      id="commission-details"
                       rows={4}
                       value={formData.details}
                       onChange={(e) => setFormData({ ...formData, details: e.target.value })}
                       placeholder="Describe the subject, reference photo, anime/character preference, or specific aesthetic mood you'd like created..."
-                      className={`w-full px-4 py-3 rounded-xl border text-sm resize-none transition-colors focus:outline-none ${
+                      className={`w-full px-4 py-3 rounded-xl border text-base sm:text-sm resize-y transition-colors focus:outline-none ${
                         isLight
-                          ? 'bg-zinc-50 border-zinc-200 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-amber-600'
-                          : 'bg-zinc-900 border-zinc-800 text-zinc-100 placeholder-zinc-600 focus:border-amber-500/80'
+                          ? 'bg-zinc-50 border-zinc-300 text-zinc-900 placeholder-zinc-400 focus:bg-white focus:border-amber-600'
+                          : 'bg-zinc-900 border-zinc-700 text-zinc-100 placeholder-zinc-500 focus:border-amber-500/80'
                       }`}
                     />
                   </div>
@@ -395,8 +413,8 @@ export default function CommissionSection({
 
                 {/* Summary & Submit */}
                 <div
-                  className={`p-6 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-6 ${
-                    isLight ? 'bg-amber-50/70 border-amber-200' : 'bg-zinc-900/60 border-white/5'
+                  className={`p-5 sm:p-6 rounded-2xl border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-6 ${
+                    isLight ? 'bg-amber-50/70 border-amber-200' : 'bg-zinc-900/60 border-white/8'
                   }`}
                 >
                   <div>
@@ -419,7 +437,7 @@ export default function CommissionSection({
                         isLight ? 'text-zinc-600' : 'text-zinc-400'
                       }`}
                     >
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                       Includes Certificate of Authenticity & White-Glove Packaging
                     </span>
                   </div>
@@ -427,7 +445,7 @@ export default function CommissionSection({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-xs uppercase tracking-wider text-black bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_28px_rgba(245,158,11,0.3)] transition-all duration-200 active:scale-[0.97] cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto min-h-[48px] px-8 py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider text-black bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 hover:brightness-105 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_28px_rgba(245,158,11,0.3)] transition-all duration-200 active:scale-[0.97] cursor-pointer flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2">
@@ -489,7 +507,7 @@ export default function CommissionSection({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className={`px-6 py-2.5 rounded-full border text-xs transition-all active:scale-95 cursor-pointer ${
+                  className={`min-h-[44px] px-6 py-2.5 rounded-full border text-xs transition-all active:scale-95 cursor-pointer ${
                     isLight
                       ? 'border-black/12 text-zinc-600 hover:text-black hover:bg-black/4'
                       : 'border-white/12 text-zinc-400 hover:text-white hover:bg-white/6'
